@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>test</title>
+</head>
+<body>
+ 
+<h3>
+    0
+  </h3>
+  <div class="divone"></div>
+  <script>
+    
+const data=[{
+  id:244341,
+  name:'one',
+  nums:'meta'
+},
+{
+  id:244342,
+  name:'two',
+  nums:'merin'
+},
+{
+  id:244343,
+  name:'three',
+  nums:'marun'
+},
+]
+let html=''
+data.forEach((object)=>{
+html+=`
+
+  <button class="one">${object.name}</button>
+  <h2>${object.nums}</h2>
+  <button class="but" data-id="${object.id}">
+    add to cart
+  </button>
+`
+})
+document.querySelector('.divone').innerHTML=html
+
+
+const cart=[]
+document.querySelectorAll('.but').forEach((button)=>{
+  button.addEventListener('click',()=>{  
+let product= button.dataset.id;
+
+let matchingitem;
+cart.forEach((item)=>{
+if(product===item.productid){
+  matchingitem=item
+} 
+})
+if(matchingitem){
+  matchingitem.quanttity+=1;
+}
+else{
+cart.push({
+  productid:product,
+  quanttity:1
+})
+}
+console.log(cart)
+
+  })
+})
+
+
+  </script>
+</body>
+</html>

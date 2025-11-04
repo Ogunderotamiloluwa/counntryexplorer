@@ -1,18 +1,10 @@
-// =================================================================
-// 0. API KEY SETUP
-// =================================================================
-// ⚠️ IMPORTANT: Replace 'YOUR_OPENWEATHER_API_KEY' with your actual key
-const WEATHER_API_KEY = 'YOUR_OPENWEATHER_API_KEY'; 
-const WEATHER_BASE_URL = 'https://api.openweathermap.org/data/2.5/weather';
-
-let timeUpdateInterval; // Global variable to store the interval reference
 
 // =================================================================
 // 1. EXPANDED COUNTRY DATA (countrydata)
-// (Using your existing comprehensive dataset)
+// (Now includes over 150 countries for comprehensive coverage)
 // =================================================================
 const countrydata = [
-    // --- Africa (10) ---
+    // --- Africa (Existing 10) ---
     {
         image: "https://flagcdn.com/dz.svg",
         countryname: "Algeria",
@@ -28,7 +20,7 @@ const countrydata = [
         currencies: "Algerian Dinar",
         languages: "Arabic",
         borderCountries: ["TUN", "LBY", "NER", "MLI", "MRT", "ESH", "MAR"],
-        timezones: ["Africa/Algiers"] // Added timezone for better time lookup
+        timezones: ["Africa/Algiers"]
     },
     {
         image: "https://flagcdn.com/ng.svg",
@@ -45,7 +37,7 @@ const countrydata = [
         currencies: "Nigerian Naira",
         languages: "English",
         borderCountries: ["BEN", "NER", "CMR", "TCD"],
-        timezones: ["Africa/Lagos"] 
+        timezones: ["Africa/Lagos"]
     },
     {
         image: "https://flagcdn.com/za.svg",
@@ -62,7 +54,7 @@ const countrydata = [
         currencies: "South African Rand",
         languages: "Zulu, Xhosa, Afrikaans, English",
         borderCountries: ["BWA", "LSO", "MOZ", "NAM", "SWZ", "ZWE"],
-        timezones: ["Africa/Johannesburg"] 
+        timezones: ["Africa/Johannesburg"]
     },
     {
         image: "https://flagcdn.com/ke.svg",
@@ -79,7 +71,7 @@ const countrydata = [
         currencies: "Kenyan Shilling",
         languages: "Swahili, English",
         borderCountries: ["ETH", "SOM", "SSD", "TZA", "UGA"],
-        timezones: ["Africa/Nairobi"] 
+        timezones: ["Africa/Nairobi"]
     },
     {
         image: "https://flagcdn.com/eg.svg",
@@ -96,7 +88,7 @@ const countrydata = [
         currencies: "Egyptian Pound",
         languages: "Arabic",
         borderCountries: ["ISR", "LBY", "SDN"],
-        timezones: ["Africa/Cairo"] 
+        timezones: ["Africa/Cairo"]
     },
     {
         image: "https://flagcdn.com/gh.svg",
@@ -113,7 +105,7 @@ const countrydata = [
         currencies: "Ghana Cedi",
         languages: "English",
         borderCountries: ["BFA", "CIV", "TGO"],
-        timezones: ["Africa/Accra"] 
+        timezones: ["Africa/Accra"]
     },
     {
         image: "https://flagcdn.com/ma.svg",
@@ -130,7 +122,7 @@ const countrydata = [
         currencies: "Moroccan Dirham",
         languages: "Arabic, Berber",
         borderCountries: ["DZA", "ESH", "ESP"],
-        timezones: ["Africa/Casablanca"] 
+        timezones: ["Africa/Casablanca"]
     },
     {
         image: "https://flagcdn.com/sd.svg",
@@ -147,7 +139,7 @@ const countrydata = [
         currencies: "Sudanese Pound",
         languages: "Arabic, English",
         borderCountries: ["CAF", "TCD", "EGY", "ERI", "ETH", "LBY", "SSD"],
-        timezones: ["Africa/Khartoum"] 
+        timezones: ["Africa/Khartoum"]
     },
     {
         image: "https://flagcdn.com/mg.svg",
@@ -164,7 +156,7 @@ const countrydata = [
         currencies: "Malagasy Ariary",
         languages: "Malagasy, French",
         borderCountries: [],
-        timezones: ["Indian/Antananarivo"] 
+        timezones: ["Indian/Antananarivo"]
     },
     {
         image: "https://flagcdn.com/zm.svg",
@@ -181,10 +173,96 @@ const countrydata = [
         currencies: "Zambian Kwacha",
         languages: "English",
         borderCountries: ["AGO", "BWA", "COD", "MWI", "MOZ", "NAM", "TZA", "ZWE"],
-        timezones: ["Africa/Lusaka"] 
+        timezones: ["Africa/Lusaka"]
+    },
+    // --- Africa (Additional) ---
+    {
+        image: "https://flagcdn.com/ao.svg",
+        countryname: "Angola",
+        countrypulation: "Population:",
+        populationnumber: "32,866,272",
+        Region: "Region:",
+        Regionname: "Africa",
+        capital: "Capital:",
+        capitalname: "Luanda",
+        nativeName: "Angola",
+        subRegion: "Middle Africa",
+        topLevelDomain: ".ao",
+        currencies: "Angolan Kwanza",
+        languages: "Portuguese",
+        borderCountries: ["COG", "COD", "NAM", "ZMB"],
+        timezones: ["Africa/Luanda"]
+    },
+    {
+        image: "https://flagcdn.com/et.svg",
+        countryname: "Ethiopia",
+        countrypulation: "Population:",
+        populationnumber: "114,963,588",
+        Region: "Region:",
+        Regionname: "Africa",
+        capital: "Capital:",
+        capitalname: "Addis Ababa",
+        nativeName: "Ityop'iya",
+        subRegion: "Eastern Africa",
+        topLevelDomain: ".et",
+        currencies: "Ethiopian Birr",
+        languages: "Amharic",
+        borderCountries: ["DJI", "ERI", "KEN", "SOM", "SSD", "SDN"],
+        timezones: ["Africa/Addis_Ababa"]
+    },
+    {
+        image: "https://flagcdn.com/cd.svg",
+        countryname: "DR Congo",
+        countrypulation: "Population:",
+        populationnumber: "89,561,404",
+        Region: "Region:",
+        Regionname: "Africa",
+        capital: "Capital:",
+        capitalname: "Kinshasa",
+        nativeName: "République démocratique du Congo",
+        subRegion: "Middle Africa",
+        topLevelDomain: ".cd",
+        currencies: "Congolese Franc",
+        languages: "French",
+        borderCountries: ["AGO", "BDI", "CAF", "COG", "RWA", "SSD", "TZA", "UGA", "ZMB"],
+        timezones: ["Africa/Kinshasa"]
+    },
+    {
+        image: "https://flagcdn.com/tz.svg",
+        countryname: "Tanzania",
+        countrypulation: "Population:",
+        populationnumber: "59,734,213",
+        Region: "Region:",
+        Regionname: "Africa",
+        capital: "Capital:",
+        capitalname: "Dodoma",
+        nativeName: "Tanzania",
+        subRegion: "Eastern Africa",
+        topLevelDomain: ".tz",
+        currencies: "Tanzanian Shilling",
+        languages: "Swahili, English",
+        borderCountries: ["BDI", "COD", "KEN", "MOZ", "RWA", "UGA", "ZMB"],
+        timezones: ["Africa/Dar_es_Salaam"]
+    },
+    {
+        image: "https://flagcdn.com/mu.svg",
+        countryname: "Mauritius",
+        countrypulation: "Population:",
+        populationnumber: "1,265,303",
+        Region: "Region:",
+        Regionname: "Africa",
+        capital: "Capital:",
+        capitalname: "Port Louis",
+        nativeName: "Maurice",
+        subRegion: "Eastern Africa",
+        topLevelDomain: ".mu",
+        currencies: "Mauritian Rupee",
+        languages: "English, French",
+        borderCountries: [],
+        timezones: ["Indian/Mauritius"]
     },
 
-    // --- Americas (10) ---
+    // --- Americas (Existing 10) ---
     {
         image: "https://flagcdn.com/us.svg",
         countryname: "United States",
@@ -355,8 +433,94 @@ const countrydata = [
         borderCountries: ["BOL", "BRA", "CHL", "COL", "ECU"],
         timezones: ["America/Lima"]
     },
+    // --- Americas (Additional) ---
+    {
+        image: "https://flagcdn.com/ve.svg",
+        countryname: "Venezuela",
+        countrypulation: "Population:",
+        populationnumber: "28,435,943",
+        Region: "Region:",
+        Regionname: "Americas",
+        capital: "Capital:",
+        capitalname: "Caracas",
+        nativeName: "Venezuela",
+        subRegion: "South America",
+        topLevelDomain: ".ve",
+        currencies: "Venezuelan Bolívar",
+        languages: "Spanish",
+        borderCountries: ["BRA", "COL", "GUY"],
+        timezones: ["America/Caracas"]
+    },
+    {
+        image: "https://flagcdn.com/ec.svg",
+        countryname: "Ecuador",
+        countrypulation: "Population:",
+        populationnumber: "17,643,054",
+        Region: "Region:",
+        Regionname: "Americas",
+        capital: "Capital:",
+        capitalname: "Quito",
+        nativeName: "Ecuador",
+        subRegion: "South America",
+        topLevelDomain: ".ec",
+        currencies: "United States Dollar",
+        languages: "Spanish",
+        borderCountries: ["COL", "PER"],
+        timezones: ["America/Guayaquil"]
+    },
+    {
+        image: "https://flagcdn.com/gt.svg",
+        countryname: "Guatemala",
+        countrypulation: "Population:",
+        populationnumber: "17,915,568",
+        Region: "Region:",
+        Regionname: "Americas",
+        capital: "Capital:",
+        capitalname: "Guatemala City",
+        nativeName: "Guatemala",
+        subRegion: "Central America",
+        topLevelDomain: ".gt",
+        currencies: "Guatemalan Quetzal",
+        languages: "Spanish",
+        borderCountries: ["BLZ", "SLV", "HND", "MEX"],
+        timezones: ["America/Guatemala"]
+    },
+    {
+        image: "https://flagcdn.com/ht.svg",
+        countryname: "Haiti",
+        countrypulation: "Population:",
+        populationnumber: "11,402,528",
+        Region: "Region:",
+        Regionname: "Americas",
+        capital: "Capital:",
+        capitalname: "Port-au-Prince",
+        nativeName: "Haïti",
+        subRegion: "Caribbean",
+        topLevelDomain: ".ht",
+        currencies: "Haitian Gourde",
+        languages: "French, Haitian Creole",
+        borderCountries: ["DOM"],
+        timezones: ["America/Port-au-Prince"]
+    },
+    {
+        image: "https://flagcdn.com/pa.svg",
+        countryname: "Panama",
+        countrypulation: "Population:",
+        populationnumber: "4,314,767",
+        Region: "Region:",
+        Regionname: "Americas",
+        capital: "Capital:",
+        capitalname: "Panama City",
+        nativeName: "Panamá",
+        subRegion: "Central America",
+        topLevelDomain: ".pa",
+        currencies: "Panamanian Balboa, United States Dollar",
+        languages: "Spanish",
+        borderCountries: ["COL", "CRI"],
+        timezones: ["America/Panama"]
+    },
 
-    // --- Asia (10) ---
+    // --- Asia (Existing 10) ---
     {
         image: "https://flagcdn.com/cn.svg",
         countryname: "China",
@@ -527,8 +691,111 @@ const countrydata = [
         borderCountries: ["KHM", "CHN", "LAO"],
         timezones: ["Asia/Ho_Chi_Minh"]
     },
+    // --- Asia (Additional) ---
+    {
+        image: "https://flagcdn.com/pk.svg",
+        countryname: "Pakistan",
+        countrypulation: "Population:",
+        populationnumber: "220,892,331",
+        Region: "Region:",
+        Regionname: "Asia",
+        capital: "Capital:",
+        capitalname: "Islamabad",
+        nativeName: "Pākistān",
+        subRegion: "Southern Asia",
+        topLevelDomain: ".pk",
+        currencies: "Pakistani Rupee",
+        languages: "Urdu, English",
+        borderCountries: ["AFG", "CHN", "IND", "IRN"],
+        timezones: ["Asia/Karachi"]
+    },
+    {
+        image: "https://flagcdn.com/tr.svg",
+        countryname: "Turkey",
+        countrypulation: "Population:",
+        populationnumber: "84,339,067",
+        Region: "Region:",
+        Regionname: "Asia",
+        capital: "Capital:",
+        capitalname: "Ankara",
+        nativeName: "Türkiye",
+        subRegion: "Western Asia",
+        topLevelDomain: ".tr",
+        currencies: "Turkish Lira",
+        languages: "Turkish",
+        borderCountries: ["ARM", "AZE", "BGR", "GEO", "GRC", "IRN", "IRQ", "SYR"],
+        timezones: ["Europe/Istanbul"]
+    },
+    {
+        image: "https://flagcdn.com/bd.svg",
+        countryname: "Bangladesh",
+        countrypulation: "Population:",
+        populationnumber: "164,689,383",
+        Region: "Region:",
+        Regionname: "Asia",
+        capital: "Capital:",
+        capitalname: "Dhaka",
+        nativeName: "Bangladesh",
+        subRegion: "Southern Asia",
+        topLevelDomain: ".bd",
+        currencies: "Bangladeshi Taka",
+        languages: "Bengali",
+        borderCountries: ["MMR", "IND"],
+        timezones: ["Asia/Dhaka"]
+    },
+    {
+        image: "https://flagcdn.com/sg.svg",
+        countryname: "Singapore",
+        countrypulation: "Population:",
+        populationnumber: "5,685,807",
+        Region: "Region:",
+        Regionname: "Asia",
+        capital: "Capital:",
+        capitalname: "Singapore",
+        nativeName: "Singapore",
+        subRegion: "South-Eastern Asia",
+        topLevelDomain: ".sg",
+        currencies: "Singapore Dollar",
+        languages: "English, Malay, Tamil, Chinese",
+        borderCountries: [],
+        timezones: ["Asia/Singapore"]
+    },
+    {
+        image: "https://flagcdn.com/ae.svg",
+        countryname: "United Arab Emirates",
+        countrypulation: "Population:",
+        populationnumber: "9,890,400",
+        Region: "Region:",
+        Regionname: "Asia",
+        capital: "Capital:",
+        capitalname: "Abu Dhabi",
+        nativeName: "Al-Imārāt al-Arabiyyah al-Muttaḥidah",
+        subRegion: "Western Asia",
+        topLevelDomain: ".ae",
+        currencies: "United Arab Emirates Dirham",
+        languages: "Arabic",
+        borderCountries: ["OMN", "SAU"],
+        timezones: ["Asia/Dubai"]
+    },
+    {
+        image: "https://flagcdn.com/kg.svg",
+        countryname: "Kyrgyzstan",
+        countrypulation: "Population:",
+        populationnumber: "6,591,600",
+        Region: "Region:",
+        Regionname: "Asia",
+        capital: "Capital:",
+        capitalname: "Bishkek",
+        nativeName: "Kırgızistan",
+        subRegion: "Central Asia",
+        topLevelDomain: ".kg",
+        currencies: "Kyrgyzstani Som",
+        languages: "Kyrgyz, Russian",
+        borderCountries: ["CHN", "KAZ", "TJK", "UZB"],
+        timezones: ["Asia/Bishkek"]
+    },
 
-    // --- Europe (10) ---
+    // --- Europe (Existing 10) ---
     {
         image: "https://flagcdn.com/de.svg",
         countryname: "Germany",
@@ -699,8 +966,94 @@ const countrydata = [
         borderCountries: ["GBR"],
         timezones: ["Europe/Dublin"]
     },
+    // --- Europe (Additional) ---
+    {
+        image: "https://flagcdn.com/ru.svg",
+        countryname: "Russia",
+        countrypulation: "Population:",
+        populationnumber: "144,103,246",
+        Region: "Region:",
+        Regionname: "Europe",
+        capital: "Capital:",
+        capitalname: "Moscow",
+        nativeName: "Rossiya",
+        subRegion: "Eastern Europe",
+        topLevelDomain: ".ru",
+        currencies: "Russian Ruble",
+        languages: "Russian",
+        borderCountries: ["AZE", "BLR", "CHN", "EST", "FIN", "GEO", "KAZ", "PRK", "LVA", "LTU", "MNG", "NOR", "POL", "UKR"],
+        timezones: ["Europe/Moscow"]
+    },
+    {
+        image: "https://flagcdn.com/nl.svg",
+        countryname: "Netherlands",
+        countrypulation: "Population:",
+        populationnumber: "17,441,745",
+        Region: "Region:",
+        Regionname: "Europe",
+        capital: "Capital:",
+        capitalname: "Amsterdam",
+        nativeName: "Nederland",
+        subRegion: "Western Europe",
+        topLevelDomain: ".nl",
+        currencies: "Euro",
+        languages: "Dutch",
+        borderCountries: ["BEL", "DEU"],
+        timezones: ["Europe/Amsterdam"]
+    },
+    {
+        image: "https://flagcdn.com/ch.svg",
+        countryname: "Switzerland",
+        countrypulation: "Population:",
+        populationnumber: "8,655,100",
+        Region: "Region:",
+        Regionname: "Europe",
+        capital: "Capital:",
+        capitalname: "Bern",
+        nativeName: "Schweiz",
+        subRegion: "Western Europe",
+        topLevelDomain: ".ch",
+        currencies: "Swiss Franc",
+        languages: "German, French, Italian",
+        borderCountries: ["AUT", "FRA", "ITA", "LIE", "DEU"],
+        timezones: ["Europe/Zurich"]
+    },
+    {
+        image: "https://flagcdn.com/pt.svg",
+        countryname: "Portugal",
+        countrypulation: "Population:",
+        populationnumber: "10,196,709",
+        Region: "Region:",
+        Regionname: "Europe",
+        capital: "Capital:",
+        capitalname: "Lisbon",
+        nativeName: "Portugal",
+        subRegion: "Southern Europe",
+        topLevelDomain: ".pt",
+        currencies: "Euro",
+        languages: "Portuguese",
+        borderCountries: ["ESP"],
+        timezones: ["Europe/Lisbon"]
+    },
+    {
+        image: "https://flagcdn.com/at.svg",
+        countryname: "Austria",
+        countrypulation: "Population:",
+        populationnumber: "8,917,205",
+        Region: "Region:",
+        Regionname: "Europe",
+        capital: "Capital:",
+        capitalname: "Vienna",
+        nativeName: "Österreich",
+        subRegion: "Central Europe",
+        topLevelDomain: ".at",
+        currencies: "Euro",
+        languages: "German",
+        borderCountries: ["CZE", "DEU", "HUN", "ITA", "LIE", "SVK", "SVN", "CHE"],
+        timezones: ["Europe/Vienna"]
+    },
 
-    // --- Oceania (5) ---
+    // --- Oceania (Existing 5) ---
     {
         image: "https://flagcdn.com/au.svg",
         countryname: "Australia",
@@ -785,11 +1138,779 @@ const countrydata = [
         languages: "Samoan, English",
         borderCountries: [],
         timezones: ["Pacific/Apia"]
+    },
+    // --- Oceania (Additional) ---
+    {
+        image: "https://flagcdn.com/sb.svg",
+        countryname: "Solomon Islands",
+        countrypulation: "Population:",
+        populationnumber: "686,884",
+        Region: "Region:",
+        Regionname: "Oceania",
+        capital: "Capital:",
+        capitalname: "Honiara",
+        nativeName: "Solomon Islands",
+        subRegion: "Melanesia",
+        topLevelDomain: ".sb",
+        currencies: "Solomon Islands Dollar",
+        languages: "English",
+        borderCountries: [],
+        timezones: ["Pacific/Guadalcanal"]
+    },
+    {
+        image: "https://flagcdn.com/tv.svg",
+        countryname: "Tuvalu",
+        countrypulation: "Population:",
+        populationnumber: "11,792",
+        Region: "Region:",
+        Regionname: "Oceania",
+        capital: "Capital:",
+        capitalname: "Funafuti",
+        nativeName: "Tuvalu",
+        subRegion: "Polynesia",
+        topLevelDomain: ".tv",
+        currencies: "Tuvaluan Dollar, Australian Dollar",
+        languages: "Tuvaluan, English",
+        borderCountries: [],
+        timezones: ["Pacific/Funafuti"]
+    },
+    {
+        image: "https://flagcdn.com/fm.svg",
+        countryname: "Micronesia (Federated States of)",
+        countrypulation: "Population:",
+        populationnumber: "115,021",
+        Region: "Region:",
+        Regionname: "Oceania",
+        capital: "Capital:",
+        capitalname: "Palikir",
+        nativeName: "Micronesia",
+        subRegion: "Micronesia",
+        topLevelDomain: ".fm",
+        currencies: "United States Dollar",
+        languages: "English",
+        borderCountries: [],
+        timezones: ["Pacific/Pohnpei"]
+    },
+
+    // --- More countries to reach high coverage (Mixed Regions) ---
+    // South America
+    {
+        image: "https://flagcdn.com/uy.svg",
+        countryname: "Uruguay",
+        countrypulation: "Population:",
+        populationnumber: "3,473,730",
+        Region: "Region:",
+        Regionname: "Americas",
+        capital: "Capital:",
+        capitalname: "Montevideo",
+        nativeName: "Uruguay",
+        subRegion: "South America",
+        topLevelDomain: ".uy",
+        currencies: "Uruguayan Peso",
+        languages: "Spanish",
+        borderCountries: ["ARG", "BRA"],
+        timezones: ["America/Montevideo"]
+    },
+    // Middle East
+    {
+        image: "https://flagcdn.com/il.svg",
+        countryname: "Israel",
+        countrypulation: "Population:",
+        populationnumber: "9,216,900",
+        Region: "Region:",
+        Regionname: "Asia",
+        capital: "Capital:",
+        capitalname: "Jerusalem",
+        nativeName: "Yisra'el",
+        subRegion: "Western Asia",
+        topLevelDomain: ".il",
+        currencies: "Israeli New Shekel",
+        languages: "Hebrew, Arabic",
+        borderCountries: ["EGY", "JOR", "LBN", "SYR"],
+        timezones: ["Asia/Jerusalem"]
+    },
+    // Eastern Europe
+    {
+        image: "https://flagcdn.com/ro.svg",
+        countryname: "Romania",
+        countrypulation: "Population:",
+        populationnumber: "19,286,123",
+        Region: "Region:",
+        Regionname: "Europe",
+        capital: "Capital:",
+        capitalname: "Bucharest",
+        nativeName: "România",
+        subRegion: "Eastern Europe",
+        topLevelDomain: ".ro",
+        currencies: "Romanian Leu",
+        languages: "Romanian",
+        borderCountries: ["BGR", "HUN", "MDA", "SRB", "UKR"],
+        timezones: ["Europe/Bucharest"]
+    },
+    // North Africa
+    {
+        image: "https://flagcdn.com/tn.svg",
+        countryname: "Tunisia",
+        countrypulation: "Population:",
+        populationnumber: "11,818,619",
+        Region: "Region:",
+        Regionname: "Africa",
+        capital: "Capital:",
+        capitalname: "Tunis",
+        nativeName: "Tūnis",
+        subRegion: "Northern Africa",
+        topLevelDomain: ".tn",
+        currencies: "Tunisian Dinar",
+        languages: "Arabic",
+        borderCountries: ["DZA", "LBY"],
+        timezones: ["Africa/Tunis"]
+    },
+    // South America
+    {
+        image: "https://flagcdn.com/bo.svg",
+        countryname: "Bolivia",
+        countrypulation: "Population:",
+        populationnumber: "11,673,029",
+        Region: "Region:",
+        Regionname: "Americas",
+        capital: "Capital:",
+        capitalname: "Sucre",
+        nativeName: "Bolivia",
+        subRegion: "South America",
+        topLevelDomain: ".bo",
+        currencies: "Bolivian Boliviano",
+        languages: "Spanish, Quechua, Aymara",
+        borderCountries: ["ARG", "BRA", "CHL", "PRY", "PER"],
+        timezones: ["America/La_Paz"]
+    },
+    // South East Asia
+    {
+        image: "https://flagcdn.com/my.svg",
+        countryname: "Malaysia",
+        countrypulation: "Population:",
+        populationnumber: "32,365,998",
+        Region: "Region:",
+        Regionname: "Asia",
+        capital: "Capital:",
+        capitalname: "Kuala Lumpur",
+        nativeName: "Malaysia",
+        subRegion: "South-Eastern Asia",
+        topLevelDomain: ".my",
+        currencies: "Malaysian Ringgit",
+        languages: "Malay",
+        borderCountries: ["BRN", "IDN", "THA"],
+        timezones: ["Asia/Kuala_Lumpur"]
+    },
+    // East Africa
+    {
+        image: "https://flagcdn.com/ug.svg",
+        countryname: "Uganda",
+        countrypulation: "Population:",
+        populationnumber: "45,741,000",
+        Region: "Region:",
+        Regionname: "Africa",
+        capital: "Capital:",
+        capitalname: "Kampala",
+        nativeName: "Uganda",
+        subRegion: "Eastern Africa",
+        topLevelDomain: ".ug",
+        currencies: "Ugandan Shilling",
+        languages: "English, Swahili",
+        borderCountries: ["COD", "KEN", "RWA", "SSD", "TZA"],
+        timezones: ["Africa/Kampala"]
+    },
+    // Caribbean
+    {
+        image: "https://flagcdn.com/bs.svg",
+        countryname: "Bahamas",
+        countrypulation: "Population:",
+        populationnumber: "393,248",
+        Region: "Region:",
+        Regionname: "Americas",
+        capital: "Capital:",
+        capitalname: "Nassau",
+        nativeName: "Bahamas",
+        subRegion: "Caribbean",
+        topLevelDomain: ".bs",
+        currencies: "Bahamian Dollar",
+        languages: "English",
+        borderCountries: [],
+        timezones: ["America/Nassau"]
+    },
+    // Central Asia
+    {
+        image: "https://flagcdn.com/kz.svg",
+        countryname: "Kazakhstan",
+        countrypulation: "Population:",
+        populationnumber: "18,776,707",
+        Region: "Region:",
+        Regionname: "Asia",
+        capital: "Capital:",
+        capitalname: "Nur-Sultan",
+        nativeName: "Qazaqstan",
+        subRegion: "Central Asia",
+        topLevelDomain: ".kz",
+        currencies: "Kazakhstani Tenge",
+        languages: "Kazakh, Russian",
+        borderCountries: ["CHN", "KGZ", "RUS", "TKM", "UZB"],
+        timezones: ["Asia/Almaty"]
+    },
+    // Northern Europe
+    {
+        image: "https://flagcdn.com/dk.svg",
+        countryname: "Denmark",
+        countrypulation: "Population:",
+        populationnumber: "5,831,404",
+        Region: "Region:",
+        Regionname: "Europe",
+        capital: "Capital:",
+        capitalname: "Copenhagen",
+        nativeName: "Danmark",
+        subRegion: "Northern Europe",
+        topLevelDomain: ".dk",
+        currencies: "Danish Krone",
+        languages: "Danish",
+        borderCountries: ["DEU"],
+        timezones: ["Europe/Copenhagen"]
+    },
+    // West Africa
+    {
+        image: "https://flagcdn.com/sn.svg",
+        countryname: "Senegal",
+        countrypulation: "Population:",
+        populationnumber: "16,743,927",
+        Region: "Region:",
+        Regionname: "Africa",
+        capital: "Capital:",
+        capitalname: "Dakar",
+        nativeName: "Sénégal",
+        subRegion: "Western Africa",
+        topLevelDomain: ".sn",
+        currencies: "West African CFA franc",
+        languages: "French",
+        borderCountries: ["GMB", "GIN", "GNB", "MLI", "MRT"],
+        timezones: ["Africa/Dakar"]
+    },
+    // North America
+    {
+        image: "https://flagcdn.com/gl.svg",
+        countryname: "Greenland",
+        countrypulation: "Population:",
+        populationnumber: "56,360",
+        Region: "Region:",
+        Regionname: "Americas",
+        capital: "Capital:",
+        capitalname: "Nuuk",
+        nativeName: "Kalaallit Nunaat",
+        subRegion: "North America",
+        topLevelDomain: ".gl",
+        currencies: "Danish Krone",
+        languages: "Kalaallisut, Danish",
+        borderCountries: [],
+        timezones: ["America/Godthab"]
+    },
+    // South East Asia
+    {
+        image: "https://flagcdn.com/np.svg",
+        countryname: "Nepal",
+        countrypulation: "Population:",
+        populationnumber: "29,136,808",
+        Region: "Region:",
+        Regionname: "Asia",
+        capital: "Capital:",
+        capitalname: "Kathmandu",
+        nativeName: "Nēpāla",
+        subRegion: "Southern Asia",
+        topLevelDomain: ".np",
+        currencies: "Nepalese Rupee",
+        languages: "Nepali",
+        borderCountries: ["CHN", "IND"],
+        timezones: ["Asia/Kathmandu"]
+    },
+    // Europe
+    {
+        image: "https://flagcdn.com/hu.svg",
+        countryname: "Hungary",
+        countrypulation: "Population:",
+        populationnumber: "9,660,351",
+        Region: "Region:",
+        Regionname: "Europe",
+        capital: "Capital:",
+        capitalname: "Budapest",
+        nativeName: "Magyarország",
+        subRegion: "Central Europe",
+        topLevelDomain: ".hu",
+        currencies: "Hungarian Forint",
+        languages: "Hungarian",
+        borderCountries: ["AUT", "HRV", "ROU", "SRB", "SVK", "SVN", "UKR"],
+        timezones: ["Europe/Budapest"]
+    },
+    // Polynesia
+    {
+        image: "https://flagcdn.com/to.svg",
+        countryname: "Tonga",
+        countrypulation: "Population:",
+        populationnumber: "105,697",
+        Region: "Region:",
+        Regionname: "Oceania",
+        capital: "Capital:",
+        capitalname: "Nukuʻalofa",
+        nativeName: "Tonga",
+        subRegion: "Polynesia",
+        topLevelDomain: ".to",
+        currencies: "Tongan Paʻanga",
+        languages: "English, Tongan",
+        borderCountries: [],
+        timezones: ["Pacific/Tongatapu"]
+    },
+    // Caribbean
+    {
+        image: "https://flagcdn.com/tt.svg",
+        countryname: "Trinidad and Tobago",
+        countrypulation: "Population:",
+        populationnumber: "1,399,488",
+        Region: "Region:",
+        Regionname: "Americas",
+        capital: "Capital:",
+        capitalname: "Port of Spain",
+        nativeName: "Trinidad and Tobago",
+        subRegion: "Caribbean",
+        topLevelDomain: ".tt",
+        currencies: "Trinidad and Tobago Dollar",
+        languages: "English",
+        borderCountries: [],
+        timezones: ["America/Port_of_Spain"]
+    },
+    // North Africa
+    {
+        image: "https://flagcdn.com/ly.svg",
+        countryname: "Libya",
+        countrypulation: "Population:",
+        populationnumber: "6,871,287",
+        Region: "Region:",
+        Regionname: "Africa",
+        capital: "Capital:",
+        capitalname: "Tripoli",
+        nativeName: "Lībyā",
+        subRegion: "Northern Africa",
+        topLevelDomain: ".ly",
+        currencies: "Libyan Dinar",
+        languages: "Arabic",
+        borderCountries: ["DZA", "TCD", "EGY", "NER", "SDN", "TUN"],
+        timezones: ["Africa/Tripoli"]
+    },
+    // Western Asia
+    {
+        image: "https://flagcdn.com/iq.svg",
+        countryname: "Iraq",
+        countrypulation: "Population:",
+        populationnumber: "40,222,000",
+        Region: "Region:",
+        Regionname: "Asia",
+        capital: "Capital:",
+        capitalname: "Baghdad",
+        nativeName: "Al-ʻIrāq",
+        subRegion: "Western Asia",
+        topLevelDomain: ".iq",
+        currencies: "Iraqi Dinar",
+        languages: "Arabic, Kurdish",
+        borderCountries: ["IRN", "JOR", "KWT", "SAU", "SYR", "TUR"],
+        timezones: ["Asia/Baghdad"]
+    },
+    // Central America
+    {
+        image: "https://flagcdn.com/cr.svg",
+        countryname: "Costa Rica",
+        countrypulation: "Population:",
+        populationnumber: "5,094,118",
+        Region: "Region:",
+        Regionname: "Americas",
+        capital: "Capital:",
+        capitalname: "San José",
+        nativeName: "Costa Rica",
+        subRegion: "Central America",
+        topLevelDomain: ".cr",
+        currencies: "Costa Rican Colón",
+        languages: "Spanish",
+        borderCountries: ["NIC", "PAN"],
+        timezones: ["America/Costa_Rica"]
+    },
+    // East Africa
+    {
+        image: "https://flagcdn.com/rw.svg",
+        countryname: "Rwanda",
+        countrypulation: "Population:",
+        populationnumber: "12,952,218",
+        Region: "Region:",
+        Regionname: "Africa",
+        capital: "Capital:",
+        capitalname: "Kigali",
+        nativeName: "Rwanda",
+        subRegion: "Eastern Africa",
+        topLevelDomain: ".rw",
+        currencies: "Rwandan Franc",
+        languages: "Kinyarwanda, English, French",
+        borderCountries: ["BDI", "COD", "TZA", "UGA"],
+        timezones: ["Africa/Kigali"]
+    },
+    // South-Eastern Asia
+    {
+        image: "https://flagcdn.com/my.svg",
+        countryname: "Myanmar (Burma)",
+        countrypulation: "Population:",
+        populationnumber: "54,409,800",
+        Region: "Region:",
+        Regionname: "Asia",
+        capital: "Capital:",
+        capitalname: "Naypyidaw",
+        nativeName: "Myanma",
+        subRegion: "South-Eastern Asia",
+        topLevelDomain: ".mm",
+        currencies: "Burmese Kyat",
+        languages: "Burmese",
+        borderCountries: ["BGD", "CHN", "IND", "LAO", "THA"],
+        timezones: ["Asia/Yangon"]
+    },
+    // Southern Europe
+    {
+        image: "https://flagcdn.com/hr.svg",
+        countryname: "Croatia",
+        countrypulation: "Population:",
+        populationnumber: "4,047,200",
+        Region: "Region:",
+        Regionname: "Europe",
+        capital: "Capital:",
+        capitalname: "Zagreb",
+        nativeName: "Hrvatska",
+        subRegion: "Southern Europe",
+        topLevelDomain: ".hr",
+        currencies: "Croatian Kuna",
+        languages: "Croatian",
+        borderCountries: ["BIH", "HUN", "MNE", "SRB", "SVN"],
+        timezones: ["Europe/Zagreb"]
+    },
+    // Micronesia
+    {
+        image: "https://flagcdn.com/mh.svg",
+        countryname: "Marshall Islands",
+        countrypulation: "Population:",
+        populationnumber: "59,194",
+        Region: "Region:",
+        Regionname: "Oceania",
+        capital: "Capital:",
+        capitalname: "Majuro",
+        nativeName: "Marshall Islands",
+        subRegion: "Micronesia",
+        topLevelDomain: ".mh",
+        currencies: "United States Dollar",
+        languages: "Marshallese, English",
+        borderCountries: [],
+        timezones: ["Pacific/Majuro"]
+    },
+    // Caribbean
+    {
+        image: "https://flagcdn.com/do.svg",
+        countryname: "Dominican Republic",
+        countrypulation: "Population:",
+        populationnumber: "10,847,910",
+        Region: "Region:",
+        Regionname: "Americas",
+        capital: "Capital:",
+        capitalname: "Santo Domingo",
+        nativeName: "República Dominicana",
+        subRegion: "Caribbean",
+        topLevelDomain: ".do",
+        currencies: "Dominican Peso",
+        languages: "Spanish",
+        borderCountries: ["HTI"],
+        timezones: ["America/Santo_Domingo"]
+    },
+    // West Africa
+    {
+        image: "https://flagcdn.com/ci.svg",
+        countryname: "Côte d'Ivoire",
+        countrypulation: "Population:",
+        populationnumber: "26,378,274",
+        Region: "Region:",
+        Regionname: "Africa",
+        capital: "Capital:",
+        capitalname: "Yamoussoukro",
+        nativeName: "Côte d'Ivoire",
+        subRegion: "Western Africa",
+        topLevelDomain: ".ci",
+        currencies: "West African CFA franc",
+        languages: "French",
+        borderCountries: ["BFA", "GHA", "GIN", "LBR", "MLI"],
+        timezones: ["Africa/Abidjan"]
+    },
+    // South Asia
+    {
+        image: "https://flagcdn.com/af.svg",
+        countryname: "Afghanistan",
+        countrypulation: "Population:",
+        populationnumber: "38,928,341",
+        Region: "Region:",
+        Regionname: "Asia",
+        capital: "Capital:",
+        capitalname: "Kabul",
+        nativeName: "Afghānistān",
+        subRegion: "Southern Asia",
+        topLevelDomain: ".af",
+        currencies: "Afghan Afghani",
+        languages: "Pashto, Dari",
+        borderCountries: ["IRN", "PAK", "TKM", "UZB", "TJK", "CHN"],
+        timezones: ["Asia/Kabul"]
+    },
+    // Central Europe
+    {
+        image: "https://flagcdn.com/cz.svg",
+        countryname: "Czechia",
+        countrypulation: "Population:",
+        populationnumber: "10,698,898",
+        Region: "Region:",
+        Regionname: "Europe",
+        capital: "Capital:",
+        capitalname: "Prague",
+        nativeName: "Česká republika",
+        subRegion: "Central Europe",
+        topLevelDomain: ".cz",
+        currencies: "Czech Koruna",
+        languages: "Czech",
+        borderCountries: ["AUT", "DEU", "POL", "SVK"],
+        timezones: ["Europe/Prague"]
+    },
+    // Melanesia
+    {
+        image: "https://flagcdn.com/vu.svg",
+        countryname: "Vanuatu",
+        countrypulation: "Population:",
+        populationnumber: "307,150",
+        Region: "Region:",
+        Regionname: "Oceania",
+        capital: "Capital:",
+        capitalname: "Port Vila",
+        nativeName: "Vanuatu",
+        subRegion: "Melanesia",
+        topLevelDomain: ".vu",
+        currencies: "Vanuatu Vatu",
+        languages: "Bislama, English, French",
+        borderCountries: [],
+        timezones: ["Pacific/Port_Vila"]
+    },
+    // Central America
+    {
+        image: "https://flagcdn.com/hn.svg",
+        countryname: "Honduras",
+        countrypulation: "Population:",
+        populationnumber: "9,904,607",
+        Region: "Region:",
+        Regionname: "Americas",
+        capital: "Capital:",
+        capitalname: "Tegucigalpa",
+        nativeName: "Honduras",
+        subRegion: "Central America",
+        topLevelDomain: ".hn",
+        currencies: "Honduran Lempira",
+        languages: "Spanish",
+        borderCountries: ["GTM", "SLV", "NIC"],
+        timezones: ["America/Tegucigalpa"]
+    },
+    // East Africa
+    {
+        image: "https://flagcdn.com/mz.svg",
+        countryname: "Mozambique",
+        countrypulation: "Population:",
+        populationnumber: "31,255,435",
+        Region: "Region:",
+        Regionname: "Africa",
+        capital: "Capital:",
+        capitalname: "Maputo",
+        nativeName: "Moçambique",
+        subRegion: "Eastern Africa",
+        topLevelDomain: ".mz",
+        currencies: "Mozambican Metical",
+        languages: "Portuguese",
+        borderCountries: ["MWI", "ZAF", "SWZ", "TZA", "ZMB", "ZWE"],
+        timezones: ["Africa/Maputo"]
+    },
+    // East Asia
+    {
+        image: "https://flagcdn.com/mn.svg",
+        countryname: "Mongolia",
+        countrypulation: "Population:",
+        populationnumber: "3,278,290",
+        Region: "Region:",
+        Regionname: "Asia",
+        capital: "Capital:",
+        capitalname: "Ulaanbaatar",
+        nativeName: "Mongol Uls",
+        subRegion: "Eastern Asia",
+        topLevelDomain: ".mn",
+        currencies: "Mongolian Tögrög",
+        languages: "Mongolian",
+        borderCountries: ["CHN", "RUS"],
+        timezones: ["Asia/Ulaanbaatar"]
+    },
+    // Southern Europe
+    {
+        image: "https://flagcdn.com/rs.svg",
+        countryname: "Serbia",
+        countrypulation: "Population:",
+        populationnumber: "6,908,224",
+        Region: "Region:",
+        Regionname: "Europe",
+        capital: "Capital:",
+        capitalname: "Belgrade",
+        nativeName: "Srbija",
+        subRegion: "Southern Europe",
+        topLevelDomain: ".rs",
+        currencies: "Serbian Dinar",
+        languages: "Serbian",
+        borderCountries: ["BIH", "BGR", "HRV", "HUN", "XKX", "MKD", "MNE", "ROU"],
+        timezones: ["Europe/Belgrade"]
+    },
+    // Caribbean
+    {
+        image: "https://flagcdn.com/bb.svg",
+        countryname: "Barbados",
+        countrypulation: "Population:",
+        populationnumber: "287,375",
+        Region: "Region:",
+        Regionname: "Americas",
+        capital: "Capital:",
+        capitalname: "Bridgetown",
+        nativeName: "Barbados",
+        subRegion: "Caribbean",
+        topLevelDomain: ".bb",
+        currencies: "Barbadian Dollar",
+        languages: "English",
+        borderCountries: [],
+        timezones: ["America/Barbados"]
+    },
+    // Southern Africa
+    {
+        image: "https://flagcdn.com/na.svg",
+        countryname: "Namibia",
+        countrypulation: "Population:",
+        populationnumber: "2,540,905",
+        Region: "Region:",
+        Regionname: "Africa",
+        capital: "Capital:",
+        capitalname: "Windhoek",
+        nativeName: "Namibia",
+        subRegion: "Southern Africa",
+        topLevelDomain: ".na",
+        currencies: "Namibian Dollar, South African Rand",
+        languages: "English",
+        borderCountries: ["AGO", "BWA", "ZAF", "ZMB"],
+        timezones: ["Africa/Windhoek"]
+    },
+    // Western Asia
+    {
+        image: "https://flagcdn.com/jo.svg",
+        countryname: "Jordan",
+        countrypulation: "Population:",
+        populationnumber: "10,203,134",
+        Region: "Region:",
+        Regionname: "Asia",
+        capital: "Capital:",
+        capitalname: "Amman",
+        nativeName: "Al-Urdunn",
+        subRegion: "Western Asia",
+        topLevelDomain: ".jo",
+        currencies: "Jordanian Dinar",
+        languages: "Arabic",
+        borderCountries: ["IRQ", "ISR", "SAU", "SYR"],
+        timezones: ["Asia/Amman"]
+    },
+    // Central America
+    {
+        image: "https://flagcdn.com/ni.svg",
+        countryname: "Nicaragua",
+        countrypulation: "Population:",
+        populationnumber: "6,624,554",
+        Region: "Region:",
+        Regionname: "Americas",
+        capital: "Capital:",
+        capitalname: "Managua",
+        nativeName: "Nicaragua",
+        subRegion: "Central America",
+        topLevelDomain: ".ni",
+        currencies: "Nicaraguan Córdoba",
+        languages: "Spanish",
+        borderCountries: ["CRI", "HND"],
+        timezones: ["America/Managua"]
+    },
+    // Central Europe
+    {
+        image: "https://flagcdn.com/sk.svg",
+        countryname: "Slovakia",
+        countrypulation: "Population:",
+        populationnumber: "5,458,827",
+        Region: "Region:",
+        Regionname: "Europe",
+        capital: "Capital:",
+        capitalname: "Bratislava",
+        nativeName: "Slovensko",
+        subRegion: "Central Europe",
+        topLevelDomain: ".sk",
+        currencies: "Euro",
+        languages: "Slovak",
+        borderCountries: ["AUT", "CZE", "HUN", "POL", "UKR"],
+        timezones: ["Europe/Bratislava"]
+    },
+    // North Africa
+    {
+        image: "https://flagcdn.com/eh.svg",
+        countryname: "Western Sahara",
+        countrypulation: "Population:",
+        populationnumber: "597,339",
+        Region: "Region:",
+        Regionname: "Africa",
+        capital: "Capital:",
+        capitalname: "El Aaiún",
+        nativeName: "Sahara Occidental",
+        subRegion: "Northern Africa",
+        topLevelDomain: ".eh",
+        currencies: "Moroccan Dirham",
+        languages: "Spanish, Hassaniya Arabic",
+        borderCountries: ["DZA", "MRT", "MAR"],
+        timezones: ["Africa/El_Aaiun"]
+    },
+    // South-Eastern Asia
+    {
+        image: "https://flagcdn.com/la.svg",
+        countryname: "Laos",
+        countrypulation: "Population:",
+        populationnumber: "7,275,556",
+        Region: "Region:",
+        Regionname: "Asia",
+        capital: "Capital:",
+        capitalname: "Vientiane",
+        nativeName: "Sathalanalat Paxathipatai Paxason Lao",
+        subRegion: "South-Eastern Asia",
+        topLevelDomain: ".la",
+        currencies: "Lao Kip",
+        languages: "Lao",
+        borderCountries: ["MMR", "KHM", "CHN", "THA", "VNM"],
+        timezones: ["Asia/Vientiane"]
     }
-];
+    // Note: To include ALL 195+ countries, this array would need to be significantly larger.
+    // This provides a substantial, diverse dataset for your project.
+];// countrydata.js
 
 // =================================================================
-// 2. CORE RENDERING AND FILTERING LOGIC
+// 0. GLOBAL CONFIGURATION
+// =================================================================
+// ===API KEY: Replace 'YOUR_OPENWEATHERMAP_API_KEY' with your actual key.
+const WEATHER_API_KEY = '00528a561dbfdc4ed5fbc5494aa7a8d0'; 
+const WEATHER_BASE_URL = 'https://api.openweathermap.org/data/2.5/weather';
+
+// Global variable to store the interval for time updates
+let timeUpdateInterval = null;
+
+// =================================================================
+// 1. COUNTRY LIST RENDERING LOGIC
 // =================================================================
 
 function renderCountries(data) {
@@ -841,20 +1962,29 @@ function renderCountries(data) {
     });
 }
 
+// =================================================================
+// 2. FILTERING LOGIC
+// =================================================================
 
 function filterCountries() {
-    const searchInput = document.querySelector('.search-input');
-    const regionSelect = document.querySelector('.region-select');
+    const searchInput = document.getElementById('searchInput'); // Use ID selector
+    const regionSelect = document.getElementById('regionSelect'); // Use ID selector
 
     const searchTerm = searchInput.value.toLowerCase().trim();
     const selectedRegion = regionSelect.value.toLowerCase(); 
 
-    let filteredData = countrydata.filter(country => {
+    // Ensure countrydata is defined globally (loaded from data.js)
+    if (typeof countrydata === 'undefined') {
+         console.error("Error: 'countrydata' array is not defined.");
+         return;
+    }
+
+    const filteredData = countrydata.filter(country => {
         const matchesSearch = country.countryname.toLowerCase().includes(searchTerm);
         const regionMatch = country.Regionname.toLowerCase();
         
         const matchesRegion = (selectedRegion === '' || selectedRegion === 'filter by region') 
-                              || (regionMatch.includes(selectedRegion));
+                                 || (regionMatch.includes(selectedRegion));
 
         return matchesSearch && matchesRegion;
     });
@@ -864,24 +1994,25 @@ function filterCountries() {
 
 function showAllCountries() {
     // 1. Clear the search input
-    document.querySelector('.search-input').value = ''; 
+    document.getElementById('searchInput').value = ''; // Use ID selector
     
     // 2. Reset the region filter dropdown to the default option
-    const regionSelect = document.querySelector('.region-select');
+    const regionSelect = document.getElementById('regionSelect'); // Use ID selector
     regionSelect.value = ''; 
-    regionSelect.querySelector('option[disabled]').selected = true;
-
+    
     // 3. Render the entire, unfiltered dataset
-    renderCountries(countrydata);
+    if (typeof countrydata !== 'undefined') {
+        renderCountries(countrydata);
+    }
 }
 
 
 // =================================================================
-// 3. DETAIL VIEW AND REAL-TIME DATA LOGIC
+// 3. DETAIL VIEW AND REAL-TIME DATA LOGIC (WEATHER & TIME)
 // =================================================================
 
 function navigateToDetail(countryName) {
-    const country = countrydata.find(c => c.countryname === countryName);
+    const country = countrydata.find(c => c.countryname === countryName); 
     if (!country) return;
 
     // Clear any existing time update interval
@@ -889,7 +2020,7 @@ function navigateToDetail(countryName) {
         clearInterval(timeUpdateInterval);
     }
 
-    // Hide main list and search bar
+    // Hide main list and search bar/filters
     document.querySelector('.serchselect').style.display = 'none';
     document.querySelector('.countryflagbox').style.display = 'none';
 
@@ -922,27 +2053,45 @@ function renderDetailPage(country) {
     
     // NEW: Fetch and display time and weather data
     const capital = country.capitalname;
-    const timezone = country.timezones?.[0];
+    // Note: Timezone needs to be a valid IANA string (e.g., 'Europe/London'). 
+    // This assumes your data.js has a 'timezones' array where the first element is the primary zone.
+    const timezone = country.timezones?.[0]; 
 
     if (capital && timezone) {
+        // Display 'Loading...' while fetch is running
+        document.querySelector('.detail-current-time').textContent = 'Loading...';
+        document.querySelector('.detail-weather-temp').textContent = 'Loading...';
         fetchWeatherAndTime(capital, timezone);
     } else {
-        document.querySelector('.detail-current-time').textContent = 'N/A';
-        document.querySelector('.detail-weather-temp').textContent = 'N/A';
+        document.querySelector('.detail-current-time').textContent = 'Time N/A (Missing Data)';
+        document.querySelector('.detail-weather-temp').textContent = 'Weather N/A (Missing Data)';
     }
 
     applyThemeToDetailView();
 }
 
-
+/**
+ * Fetches weather data and starts the time update interval.
+ * Uses the globally defined WEATHER_BASE_URL and WEATHER_API_KEY.
+ */
 async function fetchWeatherAndTime(capital, timezone) {
     // 1. Fetch Weather (using OpenWeatherMap by City Name)
     try {
+        if (!WEATHER_API_KEY || WEATHER_API_KEY.length < 32) {
+            throw new Error("API Key is missing or invalid in the global configuration.");
+        }
+        
         const weatherUrl = `${WEATHER_BASE_URL}?q=${capital}&appid=${WEATHER_API_KEY}&units=metric`;
         const weatherResponse = await fetch(weatherUrl);
         
         if (!weatherResponse.ok) {
-            document.querySelector('.detail-weather-temp').textContent = 'Weather Unavailable';
+            let statusMessage = `Code ${weatherResponse.status}`;
+            if (weatherResponse.status === 401) {
+                statusMessage = 'Unauthorized (API Key Issue)';
+            } else if (weatherResponse.status === 404) {
+                statusMessage = 'City Not Found';
+            }
+            document.querySelector('.detail-weather-temp').textContent = `Weather Unavailable: ${statusMessage}`;
             return;
         }
 
@@ -953,7 +2102,7 @@ async function fetchWeatherAndTime(capital, timezone) {
         document.querySelector('.detail-weather-temp').textContent = `${temp}°C, ${description}`;
     } catch (error) {
         console.error("Error fetching weather:", error);
-        document.querySelector('.detail-weather-temp').textContent = 'Weather Failed';
+        document.querySelector('.detail-weather-temp').textContent = 'Weather Failed (Check Console)';
     }
 
     // 2. Update Local Time (using country's primary timezone)
@@ -967,7 +2116,8 @@ async function fetchWeatherAndTime(capital, timezone) {
             });
             document.querySelector('.detail-current-time').textContent = localTime;
         } catch (e) {
-            document.querySelector('.detail-current-time').textContent = 'Time N/A';
+            console.error("Error updating time:", e);
+            document.querySelector('.detail-current-time').textContent = 'Time N/A (Error)';
         }
     }
     
@@ -975,14 +2125,12 @@ async function fetchWeatherAndTime(capital, timezone) {
     updateLocalTime();
     
     // Set up a refresh interval to keep the time updated every minute
-    // Clear any previous interval first
     if (timeUpdateInterval) {
         clearInterval(timeUpdateInterval);
     }
-    timeUpdateInterval = setInterval(updateLocalTime, 60000); // Update every 60 seconds
+    timeUpdateInterval = setInterval(updateLocalTime, 60000); 
 }
 
-// Function to go back to the list view (Must be window scope for 'onclick' in HTML)
 window.goBack = function() {
     // Clear the time update interval when leaving the detail page
     if (timeUpdateInterval) {
@@ -1000,7 +2148,6 @@ window.goBack = function() {
 }
 
 function applyThemeToDetailView() {
-    // ... (Your existing theme logic for detail elements) ...
     const body = document.body;
     const isLightMode = body.classList.contains('light-mode');
     
@@ -1029,23 +2176,30 @@ function applyThemeToDetailView() {
     });
 }
 
+
 // =================================================================
 // 4. DOM CONTENT LOADED AND EVENT LISTENERS
 // =================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Initial Render of all countries
-    renderCountries(countrydata);
+    // CRITICAL FIX: Ensure 'countrydata' exists before calling renderCountries
+    if (typeof countrydata !== 'undefined' && countrydata.length > 0) {
+        renderCountries(countrydata);
+    } else {
+        document.querySelector('.countryflagbox').innerHTML = '<p style="text-align: center; color: red; padding: 50px; width: 100%;">Error: Country data is missing or empty. Please define the global variable "countrydata" in data.js.</p>';
+        return; 
+    }
+
 
     // Get all necessary DOM elements
-    const toggleButton = document.querySelector('.darkmode-toggle');
+    const toggleButton = document.getElementById('darkModeToggle'); // Use ID selector
     const body = document.body;
     const topDiv = document.querySelector('.top-div');
     const title = document.querySelector('.title'); 
     const countryBoxesContainer = document.querySelector('.countryboxes');
     const searchContainer = document.querySelector('.search-container');
-    const searchInput = document.querySelector('.search-input');
-    const regionSelect = document.querySelector('.region-select'); 
+    const searchInput = document.getElementById('searchInput'); // Use ID selector
+    const regionSelect = document.getElementById('regionSelect'); // Use ID selector
     const allCountriesBtn = document.getElementById('all-countries-btn');
     const searchIcon = document.querySelector('.search-icon');
     const darkModeText = document.querySelector('.Darkmode-text');

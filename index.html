@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Country Data Explorer</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;600;800&display=swap" rel="stylesheet">
     
     <style>
 /* --- Global & Base Styles --- */
@@ -15,6 +16,7 @@ body {
     background-color: rgb(21, 35, 35); /* Default Dark Mode BG */
     color: rgb(165, 165, 165); /* Default Dark Mode Text */
     min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
 }
 
 /* --- Header Styling --- */
@@ -24,6 +26,7 @@ body {
     height: 8vh;
     background-color: darkslategrey;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    transition: background-color 0.3s, box-shadow 0.3s;
 }
 
 .top-div-content {
@@ -41,7 +44,8 @@ body {
 
 .title {
     font-weight: 800;
-    font-size: 1.2rem;
+    font-size: clamp(1rem, 2vw, 1.5rem); 
+    transition: color 0.3s;
 }
 
 .darkmode-toggle {
@@ -50,7 +54,7 @@ body {
     font-weight: 600;
     cursor: pointer;
     user-select: none;
-    font-size: 0.9rem;
+    font-size: clamp(0.8rem, 1.5vw, 0.9rem);
     transition: opacity 0.2s;
 }
 
@@ -91,11 +95,13 @@ body {
     background-color: rgb(35, 50, 50);
     border-radius: 5px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    transition: background-color 0.3s, box-shadow 0.3s;
 }
 
 .search-icon {
     margin-right: 10px;
     color: rgb(165, 165, 165);
+    transition: color 0.3s;
 }
 
 .search-input {
@@ -106,7 +112,13 @@ body {
     padding: 0;
     outline: none;
     font-size: 14px;
+    transition: color 0.3s;
 }
+.search-input::placeholder {
+    color: inherit; 
+    opacity: 0.7;
+}
+
 
 /* Filter Controls Wrapper */
 .filter-controls {
@@ -116,9 +128,8 @@ body {
     width: 100%;
 }
 
-/* Region Select Styling */
-.region-select {
-    width: 100%;
+/* Select and Button Base Styles */
+.region-select, .all-countries-button {
     height: 45px; 
     padding: 0 15px;
     border: none;
@@ -128,24 +139,24 @@ body {
     cursor: pointer;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
     font-weight: 600;
+    transition: background-color 0.2s, box-shadow 0.3s, color 0.3s;
+}
+
+/* Region Select Styling */
+.region-select {
+    width: 100%;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="%23a5a5a5"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592c.859 0 1.319 1.013.753 1.658l-4.796 5.482c-.179.205-.534.205-.713 0z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    padding-right: 35px; 
 }
 
 /* All Countries Button Styling */
-.all-countries-button {
-    width: 100%;
-    padding: 12px 15px;
-    border: none;
-    border-radius: 5px;
-    background-color: rgb(35, 50, 50);
-    color: rgb(165, 165, 165);
-    cursor: pointer;
-    font-weight: 600;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
-    transition: background-color 0.2s;
-}
-
 .all-countries-button:hover {
-    background-color: darkslategrey;
+    background-color: rgb(50, 70, 70); 
 }
 
 /* --- Country Flag Boxes (Cards) Styling --- */
@@ -168,7 +179,7 @@ body {
     border-radius: 5px;
     overflow: hidden;
     cursor: pointer;
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, background-color 0.3s, color 0.3s;
 }
 
 .country-card:hover {
@@ -194,6 +205,9 @@ body {
 .card-info h4 {
     font-size: 1.2rem; 
     margin: 0 0 15px 0;
+    font-weight: 800;
+    color: white; 
+    transition: color 0.3s;
 }
 
 .card-info h5 {
@@ -234,12 +248,15 @@ body {
     background-color: darkslategrey; 
     color: white; 
     margin-bottom: 50px;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s, color 0.3s, box-shadow 0.3s;
+}
+.back-button:hover {
+    background-color: rgb(50, 70, 70);
 }
 
 .country-detail-container {
     display: flex;
-    flex-direction: column; /* Mobile stack */
+    flex-direction: column; 
     gap: 40px;
     align-items: flex-start;
 }
@@ -252,6 +269,7 @@ body {
     width: 100%;
     height: auto;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
 }
 
 .detail-info {
@@ -260,9 +278,11 @@ body {
 }
 
 .detail-info h2 {
-    font-size: 1.8rem;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
     margin-top: 0;
     margin-bottom: 20px;
+    color: white; 
+    transition: color 0.3s;
 }
 
 /* Detail Columns: Stacked on Mobile */
@@ -277,6 +297,10 @@ body {
     margin: 5px 0;
     font-weight: 600;
     line-height: 1.8;
+}
+
+.detail-info p strong {
+    font-weight: 800;
 }
 
 .detail-info p span {
@@ -303,8 +327,13 @@ body {
     font-size: 0.8rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
     background-color: darkslategrey;
-    cursor: default; 
+    cursor: pointer; 
+    transition: background-color 0.2s, box-shadow 0.3s;
 }
+.border-tag:hover {
+    background-color: rgb(50, 70, 70);
+}
+
 
 /* --- MEDIA QUERY: Desktop/Tablet View (min-width 769px) --- */
 @media (min-width: 769px) {
@@ -312,28 +341,28 @@ body {
     .serchselect {
         flex-direction: row;
         align-items: center;
-        gap: 0;
+        gap: 20px; 
+        justify-content: space-between;
     }
     .search-container {
-        width: 45%;
+        width: 400px; 
     }
     .filter-controls {
         flex-direction: row;
-        width: 50%;
+        width: auto;
         justify-content: flex-end;
         gap: 15px;
     }
     .region-select {
-        width: auto;
-        max-width: 45%;
+        width: 200px; 
     }
     .all-countries-button {
-        width: auto;
-        max-width: 50%;
+        width: 150px; 
     }
 
     /* Cards: 4-in-a-row layout */
     .countryflagbox {
+        justify-content: space-between;
         gap: 50px;
     }
     .country-card {
@@ -347,13 +376,21 @@ body {
         gap: 100px;
         align-items: center;
     }
-    .detail-flag-container,
+    .detail-flag-container {
+        width: 50%;
+        min-width: 450px;
+    }
     .detail-info {
-        max-width: 50%;
+        width: 50%;
+        padding-top: 0;
     }
     .detail-info-columns {
-        flex-direction: row; /* Desktop row layout */
-        gap: 40px;
+        flex-direction: row; 
+        gap: 60px;
+        justify-content: space-between;
+    }
+    .column-one, .column-two {
+        flex-basis: 50%;
     }
 }
 
@@ -372,7 +409,7 @@ body {
     <div class="top-div">
         <div class="top-div-content"> 
             <h3 class="title">Where in the world?</h3>
-            <div class="darkmode-toggle">
+            <div class="darkmode-toggle" id="darkModeToggle">
                 <i class="fas fa-moon"></i>
                 <span class="Darkmode-text">Dark Mode</span>
             </div>
@@ -383,27 +420,27 @@ body {
         <div class="serchselect">
             <div class="search-container">
                 <i class="fas fa-search search-icon"></i>
-                <input type="text" placeholder="Search for a country..." class="search-input">
+                <input type="text" placeholder="Search for a country..." class="search-input" id="searchInput">
             </div>
             
             <div class="filter-controls">
-                <select class="region-select">
+                <select class="region-select" id="regionSelect">
                     <option value="" disabled selected>Filter by Region</option>
-                    <option value="africa">Africa</option>
-                    <option value="americas">Americas</option>
-                    <option value="asia">Asia</option>
-                    <option value="europe">Europe</option>
-                    <option value="oceania">Oceania</option>
+                    <option value="Africa">Africa</option>
+                    <option value="Americas">Americas</option>
+                    <option value="Asia">Asia</option>
+                    <option value="Europe">Europe</option>
+                    <option value="Oceania">Oceania</option>
                 </select>
 
                 <button class="all-countries-button" id="all-countries-btn">
-                    All Countries
+                    <i class="fas fa-globe"></i> All Countries
                 </button>
             </div>
         </div>
 
         <div class="countryflagbox">
-            </div>
+              </div>
 
         <div class="detail-view">
             <div class="detail-content-wrapper">
@@ -444,7 +481,7 @@ body {
         </div>
 
     </div>
-
+    <script src="data.js"></script> 
     <script src="countrydata.js"></script>
 </body>
 </html>
