@@ -1898,6 +1898,7 @@ const countrydata = [
     // Note: To include ALL 195+ countries, this array would need to be significantly larger.
     // This provides a substantial, diverse dataset for your project.
 ];// countrydata.js
+// countrydata.js (Complete and Corrected)
 
 // =================================================================
 // 0. GLOBAL CONFIGURATION
@@ -1967,16 +1968,17 @@ function renderCountries(data) {
 // =================================================================
 
 function filterCountries() {
-    const searchInput = document.getElementById('searchInput'); // Use ID selector
-    const regionSelect = document.getElementById('regionSelect'); // Use ID selector
+    // Note: Assuming 'searchInput' and 'regionSelect' elements exist with these IDs in index.html
+    const searchInput = document.getElementById('searchInput'); 
+    const regionSelect = document.getElementById('regionSelect'); 
 
     const searchTerm = searchInput.value.toLowerCase().trim();
     const selectedRegion = regionSelect.value.toLowerCase(); 
 
     // Ensure countrydata is defined globally (loaded from data.js)
     if (typeof countrydata === 'undefined') {
-         console.error("Error: 'countrydata' array is not defined.");
-         return;
+        console.error("Error: 'countrydata' array is not defined.");
+        return;
     }
 
     const filteredData = countrydata.filter(country => {
@@ -1994,10 +1996,10 @@ function filterCountries() {
 
 function showAllCountries() {
     // 1. Clear the search input
-    document.getElementById('searchInput').value = ''; // Use ID selector
+    document.getElementById('searchInput').value = ''; 
     
     // 2. Reset the region filter dropdown to the default option
-    const regionSelect = document.getElementById('regionSelect'); // Use ID selector
+    const regionSelect = document.getElementById('regionSelect'); 
     regionSelect.value = ''; 
     
     // 3. Render the entire, unfiltered dataset
@@ -2053,8 +2055,6 @@ function renderDetailPage(country) {
     
     // NEW: Fetch and display time and weather data
     const capital = country.capitalname;
-    // Note: Timezone needs to be a valid IANA string (e.g., 'Europe/London'). 
-    // This assumes your data.js has a 'timezones' array where the first element is the primary zone.
     const timezone = country.timezones?.[0]; 
 
     if (capital && timezone) {
@@ -2255,6 +2255,9 @@ document.addEventListener('DOMContentLoaded', () => {
             card.style.boxShadow = '0 2px 5px rgba(0, 0, 0, 0.1)';
         });
 
+        // ⭐ CORRECTION: Ensure toggle text/icon are visible in LIGHT MODE (dark color)
+        // Since the topDiv is light, the text/icon should be dark.
+        toggleButton.style.color = 'hsl(200, 15%, 8%)'; // ADDED/CORRECTED LINE
         toggleButton.querySelector('i').className = 'fas fa-sun';
         darkModeText.textContent = 'Light Mode';
         
@@ -2292,6 +2295,9 @@ document.addEventListener('DOMContentLoaded', () => {
             card.style.boxShadow = '0 2px 5px rgba(0, 0, 0, 0.5)';
         });
         
+        // ⭐ CORRECTION: Ensure toggle text/icon are visible in DARK MODE (white color)
+        // Since the topDiv is dark, the text/icon must be light (white).
+        toggleButton.style.color = 'white'; // ADDED/CORRECTED LINE
         toggleButton.querySelector('i').className = 'fas fa-moon';
         darkModeText.textContent = 'Dark Mode';
 
